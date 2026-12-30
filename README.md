@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Campus Guard AI (frontend prototype)
 Windows: install Node.js LTS, extract the zip, double-click start.bat. Internet is needed for npm install and the AI models.
 Other: `npm install`, `npm run dev`.
@@ -16,3 +17,6 @@ Demo logins: admin@demo.test / staff@demo.test, password demo123.
 - PATCH /alerts/{id}/review {status,remarks}; server sets reviewer and time from session
 - GET /zones; PUT /zones/{id} (create or update) {id,name,camera,points:[{x,y}] normalised 0-1,active}; DELETE /zones/{id}
 - Server must enforce roles on every endpoint.
+=======
+# campus-guard-ai
+>>>>>>> 94b0bb28be16f1c4610ee9cc2767acbfc1f1f7e7
