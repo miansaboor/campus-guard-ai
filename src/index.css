@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap');
+@import "tailwindcss";
+body{background:#0a1120;color:#e6f0ee;font-family:Barlow,sans-serif}
+h1,h2,.big{font-family:'Barlow Condensed',sans-serif;font-weight:700}
+.card{background:#121c2e;border:1px solid #22314a;border-radius:14px;padding:1.1rem}
+.btn{background:#2dd4bf;color:#042f2a;font-weight:600;border-radius:8px;padding:.45rem .9rem;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}.btn:disabled{opacity:.4}
+.inp{background:#0a1120;border:1px solid #2e4263;border-radius:8px;padding:.55rem .8rem}
+:focus-visible{outline:2px solid #2dd4bf;outline-offset:2px}
+nav a{padding:.5rem .8rem;border-radius:8px;border-left:3px solid transparent}
+nav a.active{background:#17263f;border-color:#2dd4bf}
+.alert-crit{border-left:5px solid #ff5d5d}.alert-warn{border-left:5px solid #ffb454}
+.beam{background:radial-gradient(ellipse at 20% 0,#2dd4bf38,transparent 60%),#0a1120}
+.ping{animation:ping 1.8s ease-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes ping{from{transform:scale(1);opacity:.8}to{transform:scale(2.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){.ping{animation:none}}
+html.light body,html.light .inp{background:#eef4f3;color:#10262b}
+html.light .card,html.light .side{background:#fff!important;border-color:#cddedb;color:#10262b}
+html.light [class*="text-slate-"]{color:#48646a}
+html.light nav a.active{background:#e2eeec}
+html.light svg rect{fill:#cddedb} html.light svg text{fill:#10262b}
+.card.ok{border-top:3px solid #5ee0b0}.card.warn{border-top:3px solid #ffb454}.card.crit{border-top:3px solid #ff5d5d}
+
+/* layout and consistency */
+main{max-width:1400px;width:100%;margin:0 auto;padding:1.5rem!important}
+h1{font-size:2.25rem!important;line-height:1.1;margin-bottom:1rem!important}
+.side{border-right:1px solid #22314a;transition:width .25s}
+@media(min-width:768px){.side{position:sticky;top:0;height:100vh;overflow-y:auto;flex-shrink:0}}
+nav a{transition:background .2s,transform .2s}nav a:hover{background:#17263f;transform:translateX(3px)}
+.card{box-shadow:0 10px 30px -18px #000;transition:border-color .2s,transform .2s,box-shadow .2s}
+.card:hover{border-color:#2dd4bf66}
+.btn{transition:transform .15s,filter .15s}.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(1px)}
+.inp:focus{border-color:#2dd4bf}
+th{color:#8fb4c4;border-bottom:1px solid #2e4263}tbody tr:hover{background:#2dd4bf12}
+/* motion */
+.page{animation:enter .35s ease-out}@keyframes enter{from{opacity:0;translate:0 10px}}
+.stat{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d}
+.stat>*{transform:translateZ(18px)}
+.map3d{perspective:900px}.map3d svg{transform:rotateX(34deg);filter:drop-shadow(0 28px 18px #0008);transition:transform .5s}
+.map3d:hover svg{transform:rotateX(16deg)}
+.radar{width:260px;height:260px;margin:2.5rem auto 0;position:relative;transform-style:preserve-3d;animation:tilt 8s ease-in-out infinite alternate}
+.radar i{position:absolute;inset:var(--g);border:1px solid #2dd4bf88;border-radius:50%;transform:translateZ(var(--z))}
+.radar b{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#2dd4bf66,transparent 25%);animation:spin 3.5s linear infinite}
+@keyframes tilt{from{transform:perspective(800px) rotateX(58deg) rotateZ(-14deg)}to{transform:perspective(800px) rotateX(48deg) rotateZ(14deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

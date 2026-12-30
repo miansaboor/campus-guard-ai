@@ -1,0 +1,3 @@
+export const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }
+export const MODULES = [['person','Person detection','People','COCO-SSD in browser','Working prototype'],['weapon','Weapon detection','Threat','COCO-SSD knife, OWL-ViT gun','Experimental'],['fight','Possible fight detection','Behaviour','Movement heuristic, no trained model','Experimental'],['smoke','Smoke / cigarette / vape detection','Prohibited object','OWL-ViT in browser','Experimental'],['zone','Restricted zone monitoring','Intrusion','Person position against drawn zone','Working prototype']]
+export const modules = () => ({ ...Object.fromEntries(MODULES.map(([k]) => [k, { on:true, min:60 }])), ...read('modules', {}) })
